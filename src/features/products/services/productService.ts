@@ -9,6 +9,8 @@ import {
   ProductListParams,
 } from '../../../types/product.types';
 
+const PRODUCT_IMAGE_UPLOAD_TIMEOUT_MS = 120_000;
+
 export const productService = {
   /**
    * List seller's own products (paged).
@@ -78,7 +80,8 @@ export const productService = {
 
       const response = await apiAxios.post<ProductResponseDTO>(
         API_ENDPOINTS.PRODUCTS.BASE,
-        formData
+        formData,
+        { timeout: PRODUCT_IMAGE_UPLOAD_TIMEOUT_MS }
       );
       return response.data;
     } catch (err) {
@@ -152,7 +155,8 @@ export const productService = {
 
       const response = await apiAxios.post<ProductResponseDTO>(
         API_ENDPOINTS.PRODUCTS.IMAGES(productId),
-        formData
+        formData,
+        { timeout: PRODUCT_IMAGE_UPLOAD_TIMEOUT_MS }
       );
       return response.data;
     } catch (err) {
@@ -175,7 +179,8 @@ export const productService = {
 
       const response = await apiAxios.put<ProductResponseDTO>(
         API_ENDPOINTS.PRODUCTS.IMAGE_BY_ID(productId, imageId),
-        formData
+        formData,
+        { timeout: PRODUCT_IMAGE_UPLOAD_TIMEOUT_MS }
       );
       return response.data;
     } catch (err) {
