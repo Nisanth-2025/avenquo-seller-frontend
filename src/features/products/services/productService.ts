@@ -1,5 +1,6 @@
 import { apiAxios, extractApiError } from '../../../api/client';
 import { API_ENDPOINTS } from '../../../api/endpoints';
+import { getUploadApiUrl } from '../../../api/uploadUrl';
 import {
   ProductResponseDTO,
   ProductPageResponseDTO,
@@ -79,7 +80,7 @@ export const productService = {
       images.forEach((file) => formData.append('images', file));
 
       const response = await apiAxios.post<ProductResponseDTO>(
-        API_ENDPOINTS.PRODUCTS.BASE,
+        getUploadApiUrl(API_ENDPOINTS.PRODUCTS.BASE),
         formData,
         { timeout: PRODUCT_IMAGE_UPLOAD_TIMEOUT_MS }
       );
@@ -154,7 +155,7 @@ export const productService = {
       });
 
       const response = await apiAxios.post<ProductResponseDTO>(
-        API_ENDPOINTS.PRODUCTS.IMAGES(productId),
+        getUploadApiUrl(API_ENDPOINTS.PRODUCTS.IMAGES(productId)),
         formData,
         { timeout: PRODUCT_IMAGE_UPLOAD_TIMEOUT_MS }
       );
@@ -178,7 +179,7 @@ export const productService = {
       formData.append('image', image);
 
       const response = await apiAxios.put<ProductResponseDTO>(
-        API_ENDPOINTS.PRODUCTS.IMAGE_BY_ID(productId, imageId),
+        getUploadApiUrl(API_ENDPOINTS.PRODUCTS.IMAGE_BY_ID(productId, imageId)),
         formData,
         { timeout: PRODUCT_IMAGE_UPLOAD_TIMEOUT_MS }
       );
