@@ -1,5 +1,6 @@
 import { apiAxios, extractApiError } from '../../../api/client';
 import { API_ENDPOINTS } from '../../../api/endpoints';
+import { getUploadApiUrl } from '../../../api/uploadUrl';
 import type {
   CreateSellerApplicationDTO,
   PatchSellerProfileDTO,
@@ -97,7 +98,7 @@ export const sellerService = {
       formData.append('logo', file);
 
       const { data } = await apiAxios.patch<string>(
-        API_ENDPOINTS.SELLERS.PROFILE_LOGO,
+        getUploadApiUrl(API_ENDPOINTS.SELLERS.PROFILE_LOGO),
         formData
       );
       return typeof data === 'string' ? data : JSON.stringify(data);
@@ -116,7 +117,7 @@ export const sellerService = {
       formData.append('banner', file);
 
       const { data } = await apiAxios.patch<string>(
-        API_ENDPOINTS.SELLERS.PROFILE_BANNER,
+        getUploadApiUrl(API_ENDPOINTS.SELLERS.PROFILE_BANNER),
         formData
       );
       return typeof data === 'string' ? data : JSON.stringify(data);

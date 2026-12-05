@@ -1,6 +1,7 @@
 import { apiAxios, extractApiError, getOrRefreshToken, rotateRefreshToken, ApiClientError } from '../../../api/client';
 import { tokenStorage } from '../../../utils/tokenStorage';
 import { API_ENDPOINTS } from '../../../api/endpoints';
+import { getUploadApiUrl } from '../../../api/uploadUrl';
 import type {
   DocumentType,
   SellerDocumentResponseDTO,
@@ -21,8 +22,7 @@ export const documentService = {
       formData.append('document', file);
       formData.append('documentType', documentType);
 
-      const baseUrl = apiAxios.defaults.baseURL || '';
-      const url = `${baseUrl}${API_ENDPOINTS.SELLERS.DOCUMENTS}`;
+      const url = getUploadApiUrl(API_ENDPOINTS.SELLERS.DOCUMENTS);
 
       let response = await fetch(url, {
         method: 'POST',
